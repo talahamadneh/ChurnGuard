@@ -1,0 +1,15 @@
+{
+    "random_state": 42,
+    "split_method": "StratifiedGroupKFold",
+    "n_splits": 5,
+    "holdout_fold": 0,
+    "original_records": 3150,
+    "cleaned_records": 2850,
+    "removed_duplicates": 300,
+    "training_records": 2279,
+    "testing_records": 571,
+    "input_features": 13,
+    "overlapping_groups": 0,
+    "target_column": "churn",
+    "group_column": "group_id"
+}
