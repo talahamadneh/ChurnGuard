@@ -1,0 +1,3 @@
+model,call_failure,subscription_length,seconds_of_use,frequency_of_use,frequency_of_sms,distinct_called_numbers,charge_amount,age_group,complains_1,tariff_plan_2
+KNN,0,4,5,5,5,5,5,1,5,5
+Logistic Regression,0,4,5,5,5,5,5,1,5,5

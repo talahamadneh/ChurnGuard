@@ -1,0 +1,15 @@
+,count,missing,unique
+call_failure,2279,0,37
+complains,2279,0,2
+subscription_length,2279,0,45
+charge_amount,2279,0,11
+seconds_of_use,2279,0,1524
+frequency_of_use,2279,0,238
+frequency_of_sms,2279,0,378
+distinct_called_numbers,2279,0,92
+age_group,2279,0,5
+tariff_plan,2279,0,2
+status,2279,0,2
+age,2279,0,5
+customer_value,2279,0,2137
+churn,2279,0,2

@@ -1,6 +1,11 @@
 .venv/
+.venv-audit/
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
 .vscode/
 .env
+.pytest_cache/
+.coverage
+*.tmp
+~$*
