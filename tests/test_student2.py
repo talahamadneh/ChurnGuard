@@ -79,11 +79,45 @@ class TestStudent2API(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         body = response.get_json()
         self.assertTrue(body["holdout_excluded"])
+        self.assertEqual(body["total"], 2279)
+        self.assertNotIn("evaluation", body["rows"][0])
+
+    def test_dataset_metadata_uses_training_only_and_documents_overlap(self):
+        response = self.client.get("/api/dataset/summary")
+        self.assertEqual(response.status_code, 200)
+        body = response.get_json()
+        self.assertEqual(body["removed_duplicates"], 300)
+        self.assertEqual(body["original_group_overlap_count"], 0)
+        self.assertEqual(body["reduced_feature_overlap_records"], 3)
+
+        eda = self.client.get("/api/dataset/eda")
+        self.assertEqual(eda.status_code, 200)
+        self.assertEqual(eda.get_json()["partition"], "training_only")
+        self.assertTrue(eda.get_json()["categories"])
+
+        features = self.client.get("/api/dataset/features").get_json()
+        self.assertEqual(len(features), 10)
+        self.assertEqual(len({feature["name"] for feature in features}), 10)
+        self.assertTrue(all({"data_type", "units", "observed_range"} <= set(feature) for feature in features))
+
+    def test_error_analysis_returns_exact_training_support_aggregates_only(self):
+        response = self.client.get("/api/experiments/error-analysis")
+        self.assertEqual(response.status_code, 200)
+        rows = response.get_json()
+        sparse = next(row for row in rows if row["subgroup"] == "charge_amount" and row["value"] == 6)
+        self.assertEqual((sparse["positive_support"], sparse["negative_support"]), (0, 7))
+        self.assertNotIn("churn", sparse)
+        self.assertNotIn("group_id", sparse)
 
     def test_threshold_simulation(self):
-        response = self.client.post("/api/threshold/simulate", json={"threshold": 0.215})
+        response = self.client.post("/api/threshold/simulate", json={"threshold": 0.5})
         self.assertEqual(response.status_code, 200)
-        self.assertTrue(response.get_json()["validation_only"])
+        body = response.get_json()
+        self.assertTrue(body["validation_only"])
+        self.assertEqual((body["tn"], body["fp"], body["fn"], body["tp"]), (1851, 72, 42, 314))
+        self.assertAlmostEqual(body["precision"], 314 / (314 + 72))
+        self.assertAlmostEqual(body["recall"], 314 / 356)
+        self.assertEqual(body["total_cost"], 9840)
 
     def test_experiment_api_rejects_unknown_result(self):
         response = self.client.get("/api/experiments/not-a-real-experiment")
@@ -119,6 +153,50 @@ class TestStudent2API(unittest.TestCase):
         self.assertEqual(body["integrity"]["non_overlapping_records"], 568)
         self.assertEqual(body["integrity"]["overlap_records"], 3)
         self.assertFalse(body["authorization"]["instructor_approval_claimed"])
+
+    def test_overview_keeps_validation_nested_and_holdout_metrics_separate(self):
+        response = self.client.get("/api/overview")
+        self.assertEqual(response.status_code, 200)
+        body = response.get_json()
+        self.assertEqual(body["validation_default"]["threshold"], 0.5)
+        self.assertEqual(body["validation_cost_sensitive"]["threshold"], 0.215)
+        self.assertEqual(body["validation_default"]["total_cost"], 9960)
+        self.assertAlmostEqual(body["validation_default"]["recall"], 313 / 356)
+        self.assertEqual(body["holdout_cost_comparison"]["records"], 571)
+        self.assertEqual(body["holdout_cost_comparison"]["reduction"], 480)
+        self.assertIn("f1", body["nested_validation_mean"])
+        self.assertNotIn("rows", body["holdout_cost_comparison"])
+
+    def test_experiment_labels_and_knn_evidence_are_available(self):
+        baseline = self.client.get("/api/experiments/baseline")
+        self.assertEqual(baseline.status_code, 200)
+        self.assertTrue(any(row["model"] == "Majority" for row in baseline.get_json()))
+
+        scratch = self.client.get("/api/experiments/knn-scratch")
+        self.assertEqual(scratch.status_code, 200)
+        pooled = next(row for row in scratch.get_json() if row["fold"] == "pooled")
+        self.assertEqual(pooled["agreement_pct"], 100.0)
+
+        runs = self.client.get("/api/experiments/robustness-runs")
+        self.assertEqual(runs.status_code, 200)
+        self.assertIn("repetition", runs.get_json()[0])
+
+    def test_complexity_api_serializes_unbounded_depth_as_json_null(self):
+        response = self.client.get("/api/experiments/complexity")
+        self.assertEqual(response.status_code, 200)
+        body = response.get_json()
+        unbounded = next(row for row in body if row["model"] == "Decision Tree" and row["value"] is None)
+        self.assertEqual(unbounded["parameter"], "model__max_depth")
+
+    def test_plot_endpoint_only_serves_allowlisted_aggregate_artifacts(self):
+        eda_plot = self.client.get("/api/plots/training-class-distribution")
+        self.assertEqual(eda_plot.status_code, 200)
+        eda_plot.close()
+        response = self.client.get("/api/plots/holdout-full-confusion")
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.mimetype, "image/png")
+        response.close()
+        self.assertEqual(self.client.get("/api/plots/../../data/processed/test.csv").status_code, 404)
 
 
 if __name__ == "__main__":
