@@ -37,3 +37,35 @@ Vary only implementation with k=5, Euclidean, uniform votes and identical scaled
 ## Execution notes
 
 No failed notebook or test run required an algorithm repair. An early result listing preceded completion of 07 and was repeated after the runner finished. Windows Jupyter reported selector-thread fallback and local unencrypted kernel transport warnings. The run completed using the local environment. Keep kernels local. Poor trials above remain in the output. Scores are descriptive and uncalibrated. No holdout metrics were generated.
+
+# Student 2 experiment log
+
+All Student 2 development uses the fixed 2,279-row training partition, the same ten inputs, and the same five group-aware folds generated from the ten-field profile groups. Holdout labels are excluded.
+
+## E06 · Tuned classifier comparison
+
+The runner tuned KNN, Decision Tree, Random Forest, Logistic Regression, SVM and Gaussian NB with bounded grids. Real out-of-fold scores were saved in [student2_model_selection.csv](../results/tables/student2_model_selection.csv). Random Forest achieved the strongest F1 and recall at the 0.500 reference threshold; SVM had lower cost at 0.500 but lower F1. The tuned model was selected as a development candidate, not as an unbiased final result.
+
+## E07 · Cost-sensitive threshold
+
+[student2_oof_predictions.csv](../results/tables/student2_oof_predictions.csv) was scored with thresholds from 0.05 to 0.95. At 0.215, recalculation produced 197 FP, 9 FN and 5,740 NIS. The 0.500 threshold produced 68 FP, 43 FN and 9,960 NIS. The cost calculation is 20 × FP + 200 × FN and remains a hypothetical academic assumption.
+
+## E08 · Nested validation
+
+Each outer fold tuned and thresholded only within its own outer training partition, then was scored on the untouched outer validation partition. [student2_nested_validation.csv](../results/tables/student2_nested_validation.csv) produced mean F1 0.7704, recall 0.9831, ROC-AUC 0.9839 and PR-AUC 0.9161. Mean outer cost was 1,052 NIS. This estimate is conservative relative to direct out-of-fold threshold optimization.
+
+## E09 · Calibration
+
+Fold-contained sigmoid calibration produced Brier 0.0434 compared with 0.0398 for the uncalibrated score. Calibration worsened the metric, so the application retained the uncalibrated pipeline and labels its output as a model risk score.
+
+## E10 · Robustness
+
+Numerical noise, missing values and synthetic distribution shifts were applied to validation copies only. Missingness at 5%, 10% and 20% and numerical noise at the same levels degraded F1. `complaint_increase` was the severe failure case: F1 0.3371, cost 28,020 NIS and 1,401 FP. These experiments establish sensitivity, not real-world deployment performance.
+
+## E11 · Learning and complexity
+
+[student2_learning_curve.csv](../results/tables/student2_learning_curve.csv) and [student2_complexity.csv](../results/tables/student2_complexity.csv) contain actual validation measurements. Very shallow Decision Trees and extreme K values showed weaker F1. Complexity measurements do not replace held-out testing.
+
+## E12 · Authorized final holdout
+
+The original fixed split was evaluated once under student authorization while preserving its three reduced-profile overlaps. No tuning, retraining or threshold change occurred. Full holdout threshold 0.215 produced F1 0.769912, recall 0.966667 and cost 1,580 NIS. The non-overlapping 568-record sensitivity result produced F1 0.769231, recall 0.965909 and cost 1,560 NIS.
