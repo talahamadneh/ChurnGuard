@@ -1,0 +1,26 @@
+[
+  {
+    "default_full_vs_subset":{
+      "accuracy":-0.0050781924,
+      "precision":-0.0092656143,
+      "recall":-0.0204545455,
+      "f1":-0.0145928417,
+      "roc_auc":-0.0018454343,
+      "pr_auc":-0.0135919925,
+      "specificity":-0.002027027,
+      "balanced_accuracy":-0.0112407862,
+      "cost_per_customer":0.7203818357
+    },
+    "cost_aware_full_vs_subset":{
+      "accuracy":-0.0012795688,
+      "precision":0.000608138,
+      "recall":0.0007575758,
+      "f1":0.0006807352,
+      "roc_auc":-0.0018454343,
+      "pr_auc":-0.0135919925,
+      "specificity":-0.0018711019,
+      "balanced_accuracy":-0.0005567631,
+      "cost_per_customer":0.0205964332
+    }
+  }
+]

@@ -1,0 +1,4 @@
+error_type,rows,actual_churn_mean
+correct,519,0.1676300578034682
+false_negative,3,1.0
+false_positive,49,0.0

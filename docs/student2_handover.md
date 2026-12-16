@@ -5,7 +5,6 @@
 Student 1 development artifacts are ready for review. This is a training-only comparison. No final estimator, threshold, application or holdout score exists. Use the existing Windows environment (Python 3.12.8). To create a missing environment run `py -3.12 -m venv .venv` at the project root first.
 
 ~~~powershell
-Set-Location 'D:\OneDrive\Desktop\ChurnGuard'
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe -m pip check
 .\.venv\Scripts\python.exe experiments\run.py

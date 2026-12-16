@@ -11,7 +11,6 @@ The eventual system will help telecom teams prioritize retention contacts. Predi
 Use the existing virtual environment. For a fresh checkout with Python 3.12.8, run `py -3.12 -m venv .venv` once at the repository root. The requirements pin the tested environment's direct analysis packages. The existing environment already has them.
 
 ~~~powershell
-Set-Location 'D:\OneDrive\Desktop\ChurnGuard'
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe -m pip check
 .\.venv\Scripts\python.exe experiments\run.py
@@ -30,8 +29,46 @@ To inspect interactively run `.\.venv\Scripts\python.exe -m notebook` from the r
 
 ## Development boundary
 
-The [handover audit](docs/handover_audit.md) found **three shared ten-input profiles** between training and holdout, and zero in each CV split. Keep the fixed files unchanged. Resolve the evaluation protocol before final testing. The optional structural check runs separately via `.\.venv\Scripts\python.exe experiments\audit_split.py` from the Git checkout.
+The [handover audit](docs/handover_audit.md) found **three shared ten-input profiles** between training and holdout, and zero in each CV split. The original split was preserved and the final results report both the complete holdout and a supplementary 568-row non-overlap subset. The optional structural check runs separately via `.\.venv\Scripts\python.exe experiments\audit_split.py` from the Git checkout.
 
 The hypothetical costs are FP = 20 NIS and FN = 200 NIS. Total cost in NIS is 20 × FP + 200 × FN.
 
-Use only processed/train.csv. Never pass churn or group_id to a model. Keep identical ten-input profiles together using the shared five folds, seed 42. Fit all learned transformations inside each training fold. The results describe validation only. Student 2 owns tuning, generalization analysis, model and threshold decisions, cost and robustness work, the single locked holdout evaluation, model export and application. Both students should review the code and complete the report, contribution statement and disclosure.
+Use only processed/train.csv for development. Never pass churn or group_id to a model. Keep identical ten-input profiles together using the shared five folds, seed 42. Fit all learned transformations inside each training fold. Student 2 owns tuning, generalization analysis, model and threshold decisions, cost and robustness work, the final locked holdout evaluation, model export and application. Validation and holdout metrics are reported separately. Both students should review the code and complete the report, contribution statement and disclosure.
+
+## Student 2 implementation
+
+Student 2's model development and threshold selection used training and validation data only. The selected validation model is Random Forest with 100 estimators, `max_features=0.7`, `class_weight="balanced"`, and a 0.215 classification threshold. At the 0.500 reference threshold, group-aware out-of-fold predictions produced F1 0.8494, recall 0.8792, ROC-AUC 0.9824 and PR-AUC 0.9095. At the cost-sensitive 0.215 threshold, recalculation from saved predictions produced F1 0.7711, recall 0.9747 and hypothetical cost 5,740 NIS. These are validation metrics, not holdout results.
+
+The fixed holdout has now been evaluated under explicit student authorization that preserves the original split and documents three overlap profiles. This does not claim instructor approval.
+
+### Run experiments and build artifacts
+
+~~~powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe experiments\run_student2.py
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+.\.venv\Scripts\python.exe -m pip check
+~~~
+
+### Start Flask and React
+
+~~~powershell
+# Terminal 1
+.\.venv\Scripts\python.exe -m backend.app
+
+# Terminal 2
+cd frontend
+npm install
+npm run dev
+~~~
+
+Open `http://localhost:5173`. The backend listens at `http://127.0.0.1:5000`.
+
+### Protected holdout evaluation
+
+~~~powershell
+.\.venv\Scripts\python.exe experiments\evaluate_holdout.py --student-authorized-preserve-split --evaluate-holdout
+~~~
+
+The script requires both `--student-authorized-preserve-split` and `--evaluate-holdout`. It verifies the dataset and frozen artifacts, identifies three feature-profile overlaps, evaluates 571 full holdout records and 568 non-overlapping records, and does not tune or expose individual records.
