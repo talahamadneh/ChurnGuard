@@ -1,5 +1,7 @@
 # Student 2 handover
 
+> Historical handover written before the Student 2 implementation. Statements below that say no estimator, threshold, application, or holdout score existed, and instructions to resolve the evaluation protocol, describe that earlier state. The final model, application, nested validation, and student-authorized holdout evaluation are now complete. See the [technical report](ChurnGuard_Technical_Report.md), [final model selection](final_model_selection.md), and [official checklist](official_requirements_checklist.md) for current status. Student contributions remain for the students to document; instructor approval is not claimed.
+
 ## Start here
 
 Student 1 development artifacts are ready for review. This is a training-only comparison. No final estimator, threshold, application or holdout score exists. Use the existing Windows environment (Python 3.12.8). To create a missing environment run `py -3.12 -m venv .venv` at the project root first.

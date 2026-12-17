@@ -1,5 +1,7 @@
 # Student 1 report notes
 
+> This file summarizes project evidence, not verified individual authorship. Each student must record personal work in the [contribution statement](contribution_statement_template.md) and review the [AI disclosure](ai_assistance.md).
+
 ## Population and quality
 
 The source contains 3,150 rows with 13 predictors and a binary outcome. A read-only audit found zero missing cells, 300 repeated full records (9.52%), 314 repeated input rows and 14 groups with conflicting outcomes. Existing exact deduplication leaves 2,850 rows and 2,836 groups. The original fixed split has 2,279 development rows (79.96%) and 571 reserved (20.04%) with zero shared original group IDs. No IDs identify actual people. Dropping duplicates may also remove distinct customers with identical records.

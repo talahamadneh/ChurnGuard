@@ -15,5 +15,5 @@
 | Robustness and error experiments | Completed |
 | Calibration | Completed - calibrated Brier score was worse |
 | Learning curves and model complexity | Completed |
-| Technical report | Draft completed; final student review pending |
+| Technical report | Markdown, editable DOCX and 9-page PDF exported; final student review pending |
 | Final holdout evaluation | Completed under student authorization; 571 primary / 568 sensitivity |

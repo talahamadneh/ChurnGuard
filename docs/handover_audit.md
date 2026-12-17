@@ -1,6 +1,8 @@
 # Student 1 handover audit · 14 December 2026
 
-**Development may continue on the training folds. Resolve the holdout protocol before final evaluation.**
+**Historical recommendation at the time of this audit: continue development on training folds and resolve the holdout protocol before final evaluation.**
+
+> **Historical status note:** This audit predates the later student-authorized final holdout evaluation. Its structural findings about the fixed split and three reduced-feature overlaps remain evidence; its recommendation to resolve the protocol before evaluation describes the earlier state. The later evaluation and its authorization limitations are recorded in the [technical report](ChurnGuard_Technical_Report.md). Instructor approval is not claimed.
 
 ## Fixed data and profile overlap
 

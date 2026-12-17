@@ -1,5 +1,11 @@
 # Student 2 Defense Guide
 
+## Final status (supersedes earlier pending-status wording)
+
+The tuned Random Forest remains frozen at 100 estimators, unrestricted depth, `max_features=0.7`, `min_samples_leaf=1`, `class_weight="balanced"`, and threshold 0.215. The nested five-fold audit is complete: mean outer-fold F1 0.7704, recall 0.9831, ROC-AUC 0.9839, Average Precision 0.9161, mean cost 1,052 NIS, and mean inner threshold 0.213.
+
+The student-authorized final holdout evaluation is complete. The 571-record full holdout is primary; the 568-record non-overlap subset is supplementary. At threshold 0.215 the full holdout cost was 1,580 NIS versus 2,060 NIS at 0.500, a 480 NIS (23.30%) reduction. This is not instructor approval. The three reduced-feature overlaps remain disclosed.
+
 ## Modules
 
 - `src/tuning.py`: bounded group-aware hyperparameter search.
@@ -18,21 +24,29 @@ It separates inner hyperparameter and threshold decisions from outer-fold perfor
 
 **Why is Random Forest selected?**
 
-It produced stronger direct validation F1 and recall than the alternatives. Final selection remains provisional because nested estimates and holdout protocol require review.
+It had the highest tuned pooled OOF F1 (0.8494) at the 0.500 reference rule and was selected by the F1-first comparison. Its recall was 0.8792, but SVM (0.9382), Gaussian Naive Bayes (0.9101), and Logistic Regression (0.8764) were higher. SVM also had lower cost at 0.500. These are model-selection results, not an unbiased estimate of the full tuning procedure; report the nested outer-fold estimate separately.
 
 **Why is threshold 0.215?**
 
-It is the cost-sensitive threshold found in out-of-fold development analysis. It is not an unbiased holdout threshold.
+It was chosen using development OOF scores and the hypothetical cost `20 x FP + 200 x FN`. At explicit `score >= 0.215`, the pooled OOF result was 197 FP, 9 FN and 5,740 NIS. The threshold was frozen before the holdout evaluation and was not changed using holdout results.
+
+**Why do the two 0.500 validation summaries differ?**
+
+The model-selection table uses estimator `predict()`; the threshold simulator uses `score >= threshold`. Five saved scores equal exactly 0.500 (four retained and one churned). `predict()` assigns exact class-score ties to class 0, while `>=` assigns all five to class 1. Therefore the respective pooled OOF results are 68 FP / 43 FN / 9,960 NIS versus 72 FP / 42 FN / 9,840 NIS. Keep the decision rules and labels distinct.
 
 **Why is the score not calibrated?**
 
 Sigmoid calibration increased Brier score from 0.0398 to 0.0434, so the system labels it as a model risk score.
 
-**Why remain on validation metrics?**
+**How should the final evaluation be described?**
 
-The fixed holdout contains three reduced-profile overlaps and the protocol remains unresolved.
+Report the 571-record holdout as primary and the 568-record non-overlap subset as supplementary sensitivity evidence. Do not describe the subset as a replacement split. State that evaluation was student-authorized and do not claim instructor approval. Do not expose individual protected records or labels.
+
+The score is uncalibrated: sigmoid calibration increased Brier score from 0.0398 to 0.0434. Describe it as a model risk score, not a dependable probability.
 
 ## Practical Exercises
+
+These are optional learning exercises, not instructions to alter the frozen submission. Use a disposable copy or worktree, keep generated outputs separate, and do not rerun the protected holdout evaluation.
 
 1. Change Random Forest `n_estimators` and rerun `experiments/run_student2.py`.
 2. Change the simulated threshold and explain the precision-recall-cost trade-off.
@@ -88,3 +102,9 @@ The fixed holdout contains three reduced-profile overlaps and the protocol remai
 - Artifact: `src/model_store.py`
 - Execute: submit the default form and inspect the JSON response.
 - Explain: ordered ten-field DataFrame -> saved preprocessing -> Random Forest `predict_proba` -> compare score with 0.215 -> 0 or 1.
+
+## E11 supplement · Explain the gap
+
+K = 1 has the largest KNN F1 gap (0.1537) but also the highest validation F1 (0.8232). A point can vote for itself during training. At K = 50, broad neighbourhoods obscure local patterns (training/validation F1 of 0.5733/0.5643). Depth 1 also underfits (0.5372/0.5355). Depth 15 gives the highest observed tree validation F1 (0.7950). Removing the limit raises training F1 from 0.9759 to 0.9780 while validation F1 slips to 0.7881. The gap of 0.1899 suggests overfitting, but the decline is small relative to the fold SDs of 0.0552 and 0.0635.
+
+Explain why averaging five F1 scores differs from calculating F1 after pooling predictions. Table 9 uses equal fold weights and class-1 scores ≥ 0.500. The forest threshold remains 0.215. Review the [fold rows](../results/tables/complexity_folds.csv) and [reproduction instructions](experiment_log.md) without rerunning the holdout.

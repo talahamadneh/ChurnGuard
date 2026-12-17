@@ -1,22 +1,39 @@
 # Individual contribution statement template
 
-This document has not yet been signed and must not be presented as evidence of personal work until both students complete it.
+**Student-completed document.** No student contribution, signature, or independent-work claim has been filled in. Each student should complete a separate copy using only work they personally performed and can verify.
 
-| Student | Work personally completed | AI assistance used and reviewed | Experiments personally reproduced | Code personally modified | Defense preparation |
-|---|---|---|---|---|---|
-| Student 1 | Name and describe verified work | Describe; do not claim AI output as independent work | List commands and results reviewed | List files and changes | Describe readiness |
-| Student 2 | Name and describe verified work | Describe; do not claim AI output as independent work | List commands and results reviewed | List files and changes | Describe readiness |
+## Student details
 
-## Verification rule
+Select your own entry on your individual copy.
 
-Each student must be able to explain and modify the submitted code independently. Before signing, each student should record the exact files they read, the commands they executed, the experiments they reproduced and the result they personally inspected.
+- [ ] Aya Jawabreh — 12217250
+- [ ] Tala Hamadneh — 12217249
+- **Course:** Data Mining and Machine Learning · Dr. Bashar Tahayneh · 2026–2027
+- **Date completed:** [Complete]
 
-## Shared work
+## Personal contribution record
 
-Shared responsibilities that still require attribution include:
+| Topic | Student's factual account |
+|---|---|
+| Work personally completed | [Describe specific tasks personally performed; distinguish review from implementation.] |
+| Files reviewed | [List exact files/notebooks and what was checked.] |
+| Files modified | [List exact files and describe the changes personally made. If none, state none.] |
+| Commands actually executed | [Record exact commands, environment, and observed outcomes.] |
+| Experiments personally reproduced | [List experiment IDs, configuration, commands, and results personally verified.] |
+| Results personally checked | [Identify saved outputs and any calculations independently reproduced.] |
+| AI assistance used | [Name the tools and describe assistance actually received, how it was reviewed, and any edits made.] |
+| Shared work and coordination | [Describe only work actually shared, with each participant's role.] |
+| Defense preparation | [Describe the code/results the student can explain and any remaining preparation.] |
 
-- Fixed split protocol and holdout decision.
-- Technical report review.
-- AI assistance disclosure.
-- Final Git review.
-- Individual defense preparation.
+## Verification before signing
+
+Each student should verify their statements against Git history, notebooks, experiment outputs, and their own records. Do not claim an AI-generated implementation as independent work. Students should be able to explain the data protocol, model selection, metrics, threshold discrepancy, and limitations in their own words.
+
+## Student declaration
+
+I confirm that this statement describes work I personally completed and reviewed, and that AI assistance has been disclosed according to course policy.
+
+- **Signature:** ____________________________________
+- **Date:** __________________
+
+The shared topics that still require accurate attribution include the fixed split and holdout protocol, report review, AI disclosure, final Git review, and individual defense. No attribution is implied by listing these topics.
