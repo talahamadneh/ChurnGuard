@@ -1,39 +1,225 @@
-# Individual contribution statement template
+# ChurnGuard — Individual Contribution Statement
 
-**Student-completed document.** No student contribution, signature, or independent-work claim has been filled in. Each student should complete a separate copy using only work they personally performed and can verify.
+**University:** An-Najah National University  
+**Department:** Computer Engineering  
+**Course:** Data Mining and Machine Learning  
+**Instructor:** Dr. Bashar Tahayneh  
+**Academic Year:** 2026–2027
 
-## Student details
+---
 
-Select your own entry on your individual copy.
+## 1. Project Team
 
-- [ ] Aya Jawabreh — 12217250
-- [ ] Tala Hamadneh — 12217249
-- **Course:** Data Mining and Machine Learning · Dr. Bashar Tahayneh · 2026–2027
-- **Date completed:** [Complete]
+### Student 1
 
-## Personal contribution record
+- **Name:** Tala Hamadneh
+- **Student ID:** 12217249
+- **Role:** Data Engineering and Machine Learning Foundations
 
-| Topic | Student's factual account |
-|---|---|
-| Work personally completed | [Describe specific tasks personally performed; distinguish review from implementation.] |
-| Files reviewed | [List exact files/notebooks and what was checked.] |
-| Files modified | [List exact files and describe the changes personally made. If none, state none.] |
-| Commands actually executed | [Record exact commands, environment, and observed outcomes.] |
-| Experiments personally reproduced | [List experiment IDs, configuration, commands, and results personally verified.] |
-| Results personally checked | [Identify saved outputs and any calculations independently reproduced.] |
-| AI assistance used | [Name the tools and describe assistance actually received, how it was reviewed, and any edits made.] |
-| Shared work and coordination | [Describe only work actually shared, with each participant's role.] |
-| Defense preparation | [Describe the code/results the student can explain and any remaining preparation.] |
+### Student 2
 
-## Verification before signing
+- **Name:** Aya Jawabreh
+- **Student ID:** 12217250
+- **Role:** Model Optimization and Decision Support Application
 
-Each student should verify their statements against Git history, notebooks, experiment outputs, and their own records. Do not claim an AI-generated implementation as independent work. Students should be able to explain the data protocol, model selection, metrics, threshold discrepancy, and limitations in their own words.
+The project was divided into two complementary parts covering the complete machine learning workflow.
 
-## Student declaration
+---
 
-I confirm that this statement describes work I personally completed and reviewed, and that AI assistance has been disclosed according to course policy.
+## 2. Student 1 — Tala Hamadneh
 
-- **Signature:** ____________________________________
-- **Date:** __________________
+### 2.1 Data Understanding and Preparation
 
-The shared topics that still require accurate attribution include the fixed split and holdout protocol, report review, AI disclosure, final Git review, and individual defense. No attribution is implied by listing these topics.
+- Problem definition and dataset understanding.
+- Dataset quality assessment.
+- Missing-value and duplicate analysis.
+- Outlier and class imbalance analysis.
+- Dataset cleaning and preparation.
+- Exploratory Data Analysis (EDA).
+- Group-aware dataset splitting.
+- Data leakage prevention.
+
+### 2.2 Preprocessing and Feature Engineering
+
+- Data preprocessing pipeline.
+- Missing-value handling.
+- Feature encoding.
+- Feature scaling.
+- Feature exclusion and selection.
+- Dataset feature documentation.
+
+### 2.3 Machine Learning Models
+
+- Majority-class baseline implementation.
+- K-Nearest Neighbors (KNN).
+- Gaussian Naive Bayes.
+- Decision Tree.
+- Random Forest.
+- Logistic Regression.
+- Support Vector Machine (SVM).
+- Baseline model comparison and evaluation.
+
+### 2.4 Controlled Experiments
+
+- KNN implementation from scratch using NumPy.
+- Scratch KNN verification against Scikit-learn.
+- Raw versus scaled feature comparison.
+- All-features versus selected-features comparison.
+- Experimental result interpretation.
+
+### 2.5 Main Associated Files
+
+**Notebooks**
+
+- `01_data_understanding.ipynb`
+- `02_exploratory_data_analysis.ipynb`
+- `03_preprocessing.ipynb`
+- `04_baseline_model_comparison.ipynb`
+- `05_knn_from_scratch.ipynb`
+- `06_scaling_experiment.ipynb`
+- `07_feature_selection_experiment.ipynb`
+
+**Source Code**
+
+- `src/data_loader.py`
+- `src/preprocessing.py`
+- `src/model_factory.py`
+- `src/knn_scratch.py`
+- `src/evaluation.py`
+
+**Experiments and Testing**
+
+- `experiments/run.py`
+- `experiments/audit_split.py`
+- `tests/test_student1.py`
+
+**Documentation**
+
+- `docs/data_dictionary.md`
+- `docs/student1_summary.md`
+
+---
+
+## 3. Student 2 — Aya Jawabreh
+
+### 3.1 Model Optimization
+
+- Hyperparameter optimization.
+- Advanced model comparison.
+- Final model selection.
+- Group-aware nested cross-validation.
+- Underfitting and overfitting analysis.
+- Model complexity analysis.
+- Learning curve experiments.
+
+### 3.2 Advanced Model Evaluation
+
+- Precision, recall, and F1-score analysis.
+- ROC-AUC and confusion matrix evaluation.
+- Decision threshold optimization.
+- Cost-sensitive classification.
+- Robustness testing.
+- Missing-value and noise experiments.
+- Distribution change experiments.
+- Error analysis and failure-case investigation.
+- Feature importance analysis.
+- Model calibration assessment.
+- Final protected holdout evaluation.
+
+### 3.3 Backend Development
+
+- Flask REST API.
+- Model serialization and loading.
+- Prediction inference pipeline.
+- Customer input validation.
+- Prediction endpoint integration.
+- Backend functionality testing.
+
+### 3.4 Frontend Development
+
+- React dashboard.
+- Customer prediction interface.
+- Model performance visualization.
+- Experiments visualization.
+- Decision and cost analysis interface.
+- Robustness and explainability interface.
+- Dataset explorer.
+- Responsive application design.
+- Frontend and backend integration.
+- Application regression testing.
+
+### 3.5 Main Associated Files
+
+**Source Code**
+
+- `src/tuning.py`
+- `src/threshold.py`
+- `src/model_store.py`
+- `src/inference_validation.py`
+
+**Experiments and Testing**
+
+- `experiments/run_student2.py`
+- `experiments/evaluate_holdout.py`
+- `tests/test_student2.py`
+
+**Model Artifacts**
+
+- `artifacts/churn_pipeline.joblib`
+- `artifacts/model_metadata.json`
+
+**Backend**
+
+- `backend/app.py`
+
+**Frontend**
+
+- `frontend/src/App.jsx`
+- `frontend/src/App.css`
+- `frontend/src/index.css`
+- `frontend/src/App.test.jsx`
+
+**Documentation**
+
+- `docs/final_model_selection.md`
+
+---
+
+## 4. Shared Project Scope
+
+The shared project scope and final integration stage include:
+
+- Project planning and task distribution.
+- Integration of both project parts.
+- Review of experimental results.
+- Supplementary KNN and Decision Tree complexity experiments.
+- Technical report preparation and organization.
+- Final application verification.
+- GitHub repository organization.
+- Version control and final project integration.
+- Review of official course requirements.
+- Documentation of project limitations.
+- Preparation of final submission materials.
+- Presentation and individual defense preparation.
+
+---
+
+## 5. AI Assistance and Academic Integrity
+
+ChatGPT and Codex were used to assist with technical guidance, implementation, debugging, machine learning experiments, application development, testing, and documentation.
+
+AI-generated implementations are not claimed as independently authored work.
+
+Each student is responsible for understanding, reviewing, and explaining the components associated with her assigned project responsibilities.
+
+This statement documents the agreed distribution of responsibilities. Individual implementation and verification claims are limited to activities actually performed by each student.
+
+Further details are documented in `docs/ai_assistance.md`.
+
+---
+
+## 6. Project Repository
+
+- **Project Name:** ChurnGuard
+- **GitHub Repository:** https://github.com/talahamadneh/ChurnGuard
+- **Main Branch:** main
