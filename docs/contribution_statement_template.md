@@ -98,7 +98,25 @@ The project was divided into two complementary parts covering the complete machi
 - `docs/data_dictionary.md`
 - `docs/student1_summary.md`
 
+
+
+### 2.6 Personal Contribution and Verification
+
+Tala was responsible for coordinating the Student 1 development scope, including dataset preparation, preprocessing, baseline model comparison, scratch KNN, and controlled experiments, with disclosed AI assistance.
+
+Her personally reported activities included:
+
+- Setting up the project environment and installing dependencies.
+- Executing Python unit tests and checking their results.
+- Managing Git commits and repository updates.
+- Reviewing project documentation and final submission materials.
+- Cloning the final repository into a separate directory.
+- Running the final Python test suite and confirming that all 26 tests passed.
+
+AI-assisted implementation and experiment generation are disclosed in `docs/ai_assistance.md`.
+
 ---
+
 
 ## 3. Student 2 — Aya Jawabreh
 
@@ -182,6 +200,25 @@ The project was divided into two complementary parts covering the complete machi
 **Documentation**
 
 - `docs/final_model_selection.md`
+
+
+### 3.6 Personal Contribution and Verification
+
+Aya was responsible for the Student 2 development scope, covering model optimization, advanced evaluation, cost-sensitive decision-making, robustness analysis, and full-stack application development.
+
+Her contributions, completed with disclosed AI assistance, included:
+
+- Conducting hyperparameter optimization and comparing advanced machine learning models.
+- Analyzing model performance and selecting the final Random Forest classifier.
+- Evaluating decision thresholds and classification costs.
+- Conducting robustness, error analysis, and model complexity experiments.
+- Integrating the trained machine learning model with the Flask backend and React frontend.
+- Developing and reviewing the decision support application.
+- Testing application functionality and reviewing prediction results.
+- Reviewing experimental results and final holdout evaluation.
+- Contributing to technical documentation and final project integration.
+
+These contributions were completed with disclosed AI assistance. Further details regarding the use of AI tools are documented in `docs/ai_assistance.md`.
 
 ---
 
