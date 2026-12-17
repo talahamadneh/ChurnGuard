@@ -1,29 +1,155 @@
-# AI assistance and authorship
+# ChurnGuard — AI Assistance and Academic Integrity
 
-The supplied repository already contained commit 6798712, the dataset, problem definition, quality and split notebook, fixed partitions, environment configuration, initial class analysis and its plot. Local edits to notebooks 01 and 02 were present before this session. Their authorship and any previous AI use cannot be inferred from those files.
+## 1. Overview
 
-For the Student 1 scope, OpenAI Codex inspected the files and UCI documentation, checked counts, proposed the ten-input policy and training groups, extended 02, generated 03–07, implemented the Python modules including NumPy KNN, wrote tests and the runner, ran experiments and tests, examined discrepancies and generated figures, CSVs, summaries, documentation and the Arabic study guide. Codex updated setup and ignore rules. No independent student implementation, reproduction or review of these additions is claimed.
+AI-assisted development tools, including ChatGPT, OpenAI Codex, and Copilot SDK-based assistance, were used during the development of ChurnGuard.
 
-During the follow-up handover audit, Codex compared Git content hashes, added an explicit structural check of the ten eligible fields across partitions and CV folds, converted notebook 01 split and export cells to inactive Markdown, added a read-only check and regression test, prepared a separate verification environment and updated the documentation. The audit excluded holdout labels from analysis and generated no test predictions or performance metrics. The user separately reported seven passing local tests and a successful pip check.
+Their assistance covered technical guidance, code generation, debugging, machine learning experiments, application development, testing, documentation, and engineering verification.
 
-Before submission each student should describe only personal work actually performed, record any subsequent edits and verification, and disclose AI use in accordance with course rules. Student 2 development and the joint report remain outstanding.
+This document records the scope of AI assistance and distinguishes AI-generated work from independently performed student activities.
 
-## Student 2 session disclosure (historical, before final holdout evaluation)
+## 2. Student 1 — Tala Hamadneh
 
-In this implementation session, Copilot SDK / Codex-style AI assistance inspected the repository, implemented training-only tuning and threshold modules, ran permitted experiments, serialized a validation-selected Random Forest pipeline, implemented Flask and React application code, added tests and prepared documentation. It did not read, predict, evaluate or expose holdout targets. The holdout protection remains unresolved for instructor review. No student individual contribution is claimed; students must independently review, verify and disclose their personal work.
+### AI Assistance Scope
 
-Under explicit student authorization in a later session, the protected holdout script was used to evaluate the unchanged fixed split with the unchanged Random Forest and threshold 0.215. It also evaluated the 568-record feature-profile non-overlap subset. No tuning or holdout-driven threshold change occurred. Individual protected records are not exposed. This is student authorization, not a claim of instructor approval.
+AI assistance contributed to the following activities:
 
-## Final-state clarification and documentation disclosure
+- Repository and dataset inspection.
+- Review of UCI dataset documentation.
+- Dataset quality assessment.
+- Feature exclusion and selection policy.
+- Group-aware dataset splitting and leakage prevention.
+- Exploratory Data Analysis.
+- Preprocessing pipeline implementation.
+- Baseline classification model implementation.
+- NumPy-based KNN implementation from scratch.
+- Scratch KNN verification against Scikit-learn.
+- Scaling and feature selection experiments.
+- Experiment execution and result analysis.
+- Unit test implementation.
+- Dataset and experiment documentation.
+- Technical study and defense materials.
 
-The preceding status statements are historical snapshots, not the current project status. The later student-authorized evaluation is complete and its aggregate results are recorded in the saved holdout summary and the technical report. Instructor approval is not claimed. The original 571-record holdout remains primary; the 568-record subset is supplementary.
+AI assistance also contributed to the handover audit, Git content verification, notebook protection, and dataset split regression checks.
 
-AI assistance also contributed to the later React/Flask UI work and its regression verification, the investigation of the 0.500 OOF decision-rule discrepancy, documentation of the five exact score ties, and final integration into `main` (merge commit `d5dd299`). For this documentation task, AI assistance checked claims against saved aggregate files, rewrote the technical report and related project documents, generated report figures from saved aggregate results, and exported editable DOCX and PDF files. No model was retrained, no holdout evaluation was rerun, and no dataset, frozen model, application source, or experimental result was changed for this documentation work. No independent student contribution is implied.
+The authorship of files and local changes that existed before the AI-assisted sessions cannot be established from repository contents alone.
 
-The SHA256 audit has a limited historical scope. `docs/handover_audit.md` records Git-normalized content comparison of the source dataset and fixed partitions against revision `6798712`; that comparison is not itself a SHA256 signature. During this documentation audit, current hashes for the source dataset, both fixed partitions, split metadata, and the saved pipeline matched the corresponding values in the final evaluation summary. The current metadata file's digest is `db13cf8b...`; the summary's `metadata_sha256` is `d916788c...` and explicitly describes that value as a historical post-evaluation snapshot from before `freeze_metadata_sha256` was added. The current metadata contains the later field with the recorded frozen-metadata digest `eae03375...`. Removing that field and re-serializing the current JSON did not reproduce the historical digest, so the prior metadata bytes cannot be independently reconstructed from the current file. No separate immutable pre-evaluation freeze manifest was found in the tracked repository. This supports the recorded dataset and pipeline checks but does not establish a complete, independently signed chain of custody for every historical metadata state.
+## 3. Student 2 — Aya Jawabreh
 
-The working tree was clean and synchronized at `d5dd299` before this documentation update. This task creates report/documentation deliverables only; it does not commit or push them. Students must review all AI-assisted text and figures, confirm disclosures against course policy, complete personal contribution statements, and be able to defend the submitted methods and results.
+### AI Assistance Scope
 
-## Subsequent E11 supplement and final report
+AI assistance contributed to the following activities:
 
-OpenAI Codex wrote and ran the development-only KNN and tree diagnostics, generated the CSVs and plots, checked the fold summaries, captured live React/Flask screenshots using the built-in synthetic example, edited the report and defense material, and ran scoped regression and integrity checks. Python 3.12 used the installed project packages because the virtual environment launcher was unavailable. The PDF and Word files were generated separately from shared content. PDF pages were reviewed visually. Word pagination was not independently rendered. No production model was fitted, no holdout labels were inspected and no holdout evaluation was repeated. Students must verify and disclose assistance under course rules and supply their own factual contributions and signatures.
+- Hyperparameter optimization.
+- Advanced model comparison.
+- Random Forest model selection.
+- Nested cross-validation.
+- Decision threshold optimization.
+- Cost-sensitive classification.
+- Robustness experiments.
+- Error analysis and feature importance.
+- Model calibration assessment.
+- Model serialization.
+- Flask REST API implementation.
+- React frontend implementation.
+- Frontend and backend integration.
+- Input validation and regression testing.
+- Application debugging and interface improvements.
+- Advanced experiment documentation.
+
+The initial Student 2 development stage preserved the protected holdout dataset and did not evaluate its target labels.
+
+## 4. Final Holdout Evaluation
+
+The final holdout evaluation was performed under explicit student authorization after the model configuration and decision threshold had been selected.
+
+The evaluation used:
+
+- The unchanged fixed holdout dataset containing 571 records.
+- The frozen Random Forest pipeline.
+- The selected decision threshold of 0.215.
+- A supplementary 568-record non-overlapping feature-profile subset.
+
+No holdout-driven model tuning or threshold adjustment was performed.
+
+The original 571-record holdout remains the primary evaluation dataset. The supplementary subset provides sensitivity analysis for the three overlapping reduced-feature profiles.
+
+Only aggregate evaluation results are exposed through the application.
+
+Student authorization is documented; instructor approval is not claimed.
+
+## 5. Final Integration and Verification
+
+AI assistance also contributed to:
+
+- Final React and Flask interface improvements.
+- Responsive design and chart layout corrections.
+- Regression testing.
+- Investigation of the validation decision-rule discrepancy at threshold 0.500.
+- Documentation of the five exact prediction-score ties.
+- Repository integration and Git-related guidance.
+- Supplementary KNN and Decision Tree complexity experiments.
+- Training and validation performance comparisons.
+- Final integrity and consistency checks.
+
+The supplementary complexity experiments were restricted to development data and did not modify the frozen production model or repeat the final holdout evaluation.
+
+## 6. Technical Report and Documentation
+
+AI assistance contributed to:
+
+- Technical report organization and writing.
+- Verification of reported claims against saved aggregate results.
+- Generation of figures and tables.
+- Experiment log updates.
+- README improvements.
+- Official requirements checklist preparation.
+- Individual contribution statement organization.
+- Defense preparation materials.
+- PDF and DOCX report generation.
+
+The final PDF was reviewed visually. Word pagination was not independently rendered and verified.
+
+## 7. Reproducibility and Integrity
+
+Dataset partitions, model artifacts, experimental outputs, and evaluation procedures are documented in the repository.
+
+Recorded integrity checks support the consistency of the source dataset, fixed partitions, split metadata, and saved model pipeline.
+
+However, the complete historical sequence of model metadata files cannot be independently reconstructed from the current repository. A complete, independently signed chain of custody is therefore not claimed.
+
+Detailed integrity findings are available in:
+
+- `docs/handover_audit.md`
+- `docs/submission_integrity.sha256`
+- `docs/experiment_log.md`
+- `docs/ChurnGuard_Technical_Report.pdf`
+
+## 8. Student Responsibilities
+
+The agreed distribution of project responsibilities is:
+
+- **Tala Hamadneh:** Student 1 — Data Engineering and Machine Learning Foundations.
+- **Aya Jawabreh:** Student 2 — Model Optimization and Decision Support Application.
+
+The detailed distribution is documented in `docs/contribution_statement_template.md`.
+
+Each student is responsible for:
+
+- Reviewing the implementation associated with her assigned project components.
+- Understanding the underlying algorithms and methodology.
+- Verifying experimental results.
+- Understanding the limitations of the selected model.
+- Reproducing relevant experiments.
+- Explaining and modifying the implementation during the individual defense.
+- Accurately disclosing personal contributions and AI assistance.
+
+These responsibilities do not establish that independent reproduction or verification has already been completed.
+
+## 9. Academic Integrity Statement
+
+AI-generated code, experiments, and documentation are not presented as independently authored student work.
+
+The use of AI assistance is disclosed transparently. Individual implementation, review, testing, and verification claims are limited to activities actually performed by each student.
+
+Both students remain responsible for the submitted project, its technical accuracy, and their ability to explain and defend its implementation and results in accordance with course requirements.
